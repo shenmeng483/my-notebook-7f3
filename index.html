@@ -160,6 +160,10 @@
       .empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
       /* Overlays */
       .overlay{position:fixed;inset:0;z-index:50;background:rgba(8,12,22,.6);display:none;align-items:flex-end;justify-content:center}
+      /* The photo form can be opened from inside the book reader
+         (.book-overlay, z-index 80); it must render ABOVE the reader or
+         tapping the in-book "add photo" page looks like nothing happens. */
+      #formOverlay{z-index:85}
       .overlay.open{display:flex}
       .overlay.center{align-items:center;padding:18px}
       .sheet{background:var(--card);color:var(--card-ink);width:100%;max-width:880px;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:10px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:up .22s ease-out}
